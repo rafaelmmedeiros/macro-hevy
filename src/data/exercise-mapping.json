@@ -27,6 +27,10 @@
     "id": "D2387AB1",
     "title": "Straight Arm Lat Pulldown (Cable)"
   },
+  "Cable Bar Straight-Arm Lat Pulldown": {
+    "id": "D2387AB1",
+    "title": "Straight Arm Lat Pulldown (Cable)"
+  },
   "Cable V-Bar Overhead Triceps Extension": {
     "id": "B5EFBF9C",
     "title": "Overhead Triceps Extension (Cable)"
@@ -44,13 +48,29 @@
     "title": "Overhead Triceps Extension (Cable)",
     "customTitle": "High Pulley Overhead Triceps Extension (Cable)"
   },
+  "High-To-Low Cable Fly": {
+    "id": "651F844C",
+    "title": "Cable Fly Crossovers"
+  },
   "Horizontal Cable Fly": {
     "id": "651F844C",
     "title": "Cable Fly Crossovers"
   },
+  "Incline Chest-Supported Dumbbell Rear Delt Fly": {
+    "id": "B582299E",
+    "title": "Chest Supported Reverse Fly (Dumbbell)"
+  },
   "Leg Extension": {
     "id": "75A4F6C4",
     "title": "Leg Extension (Machine)"
+  },
+  "Low Incline Barbell Press": {
+    "id": "50DFDFAB",
+    "title": "Incline Bench Press (Barbell)"
+  },
+  "Low Incline Dumbbell Press": {
+    "id": "07B38369",
+    "title": "Incline Bench Press (Dumbbell)"
   },
   "Neutral Close Grip Cable Lat Pulldown": {
     "id": "4E5257DE",
@@ -59,6 +79,10 @@
   "Neutral Grip Cable Rear Delt Fly": {
     "id": "C315DC2A",
     "title": "Rear Delt Reverse Fly (Cable)"
+  },
+  "Neutral Grip Cable Row": {
+    "id": "0393F233",
+    "title": "Seated Cable Row - V Grip (Cable)"
   },
   "Neutral Grip Pin-Loaded Machine Row": {
     "id": "1DF4A847",
@@ -83,6 +107,10 @@
   "Overhand Grip Machine Rear Delt Fly": {
     "id": "D8281C62",
     "title": "Rear Delt Reverse Fly (Machine)"
+  },
+  "Pin-Loaded Machine Chest Press": {
+    "id": "7EB3F7C3",
+    "title": "Chest Press (Machine)"
   },
   "Pin-Loaded Machine Crunch (With Chest Pad)": {
     "id": "EB43ADD4",
@@ -120,6 +148,14 @@
     "id": "9930DF71",
     "title": "Seated Overhead Press (Dumbbell)"
   },
+  "Seated Dumbbell Wrist Curl": {
+    "id": "1006DF48",
+    "title": "Seated Palms Up Wrist Curl"
+  },
+  "Seated Dumbbell Wrist Extension": {
+    "id": "D8460FA6",
+    "title": "Reverse Wrist Curl (Dumbbell)"
+  },
   "Seated Hamstring Curl": {
     "id": "11A123F3",
     "title": "Seated Leg Curl (Machine)"
@@ -140,11 +176,23 @@
     "id": "629AE73D",
     "title": "Single Leg Extensions"
   },
+  "Single Leg Pin-Loaded Leg Press": {
+    "id": "3FD83744",
+    "title": "Single Leg Press (Machine)"
+  },
   "Snatch Grip Shrug": {
     "id": "0B841777",
     "title": "Shrug (Barbell)"
   },
+  "Standing Dumbbell Lateral Raise": {
+    "id": "422B08F1",
+    "title": "Lateral Raise (Dumbbell)"
+  },
   "Weighted Roman Chair Back Extension": {
+    "id": "091737FA",
+    "title": "Back Extension (Weighted Hyperextension)"
+  },
+  "Weighted Roman Chair Hip Hinge": {
     "id": "091737FA",
     "title": "Back Extension (Weighted Hyperextension)"
   }
