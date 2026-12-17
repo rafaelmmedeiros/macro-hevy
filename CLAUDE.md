@@ -141,14 +141,14 @@ code, and that content has to reproduce the encoding quirks above.
 - **Exercise notes:** every exercise in an imported workout gets `MacroFactor: <exercise name>`
   in its `notes`, always, so the precise MacroFactor name survives even when several MacroFactor
   exercises share one Hevy template. Two MacroFactor exercises that resolve to the same template
-  in one workout stay separate entries.
+  in one workout stay separate entries. When any of its sets has an RIR, a second line lists the
+  RIR of those sets in order (`RIR: 6, 5`), so RIR survives next to RPE (see RIR → RPE).
 - **Partial reps:** MacroFactor logs a partial rep as a fraction of a rep (`11.33`). Hevy only
   takes whole reps, so the fraction is dropped (`11`), with no warning.
 - **RIR → RPE:** `rpe = 10 − RIR`. Hevy only accepts `6, 7, 7.5, 8, 8.5, 9, 9.5, 10`. Any
   other result, including RIR ≥ 5 (common in a deload), becomes `null`. Don't round to the
-  nearest allowed value. When any set of an exercise loses its RIR this way, the exercise notes get
-  a second line with the RIR of every set that has one, in order (`RIR: 6, 5`), and the preview
-  shows a warning with the number of such sets.
+  nearest allowed value. The RIR itself is always kept in the exercise notes, and the preview shows
+  a warning with the number of sets left without an RPE.
 - **Set types:** `Standard Set` → `normal`, `Warm-Up Set` → `warmup`. An unknown type becomes
   `normal` and shows a warning in the preview. Don't infer `failure` from RIR 0.
 - **Distance and time:** `Duration` → `duration_seconds`. `Distance short (m)` or

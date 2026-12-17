@@ -52,12 +52,12 @@ After you delete it, press "Reload from Hevy" and it shows up as new again.
   the date, a code for the workout name, and the workout's number on that day. That line is how
   the app recognizes workouts it already imported, so importing an overlapping export again never
   creates duplicates. Leave it in place.
-- **The MacroFactor exercise name** in each exercise's notes, like `MacroFactor: 45° Leg Press`.
+- **The MacroFactor exercise name** in each exercise's notes, like `MacroFactor: 45° Leg Press`,
+  followed by a line with the RIR of its sets, like `RIR: 3, 2`.
 - **Weights** include the machine or sled base weight that MacroFactor logs separately. Dumbbell
   weights go in as exported.
 - **RPE** is 10 − RIR when Hevy accepts the result (6 to 10, in half steps). Otherwise it's left
-  empty, and the exercise's notes get a line with the RIR of its sets, like `RIR: 6, 5`, so a
-  deload's high RIR isn't lost.
+  empty, but the RIR is still in the notes, so a deload's high RIR isn't lost.
 - **Warm-up sets** stay warm-up sets.
 - **Times.** The export only has dates, so you choose the start time. Each workout ends after its
   MacroFactor duration.

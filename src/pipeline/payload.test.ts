@@ -62,7 +62,7 @@ describe('buildWorkout', () => {
         {
           exercise_template_id: 'C7973E0E',
           superset_id: null,
-          notes: 'MacroFactor: 45° Leg Press',
+          notes: 'MacroFactor: 45° Leg Press\nRIR: 3',
           sets: [
             { type: 'warmup', weight_kg: 73.5, reps: 10, distance_meters: null, duration_seconds: null, custom_metric: null, rpe: null },
             { type: 'normal', weight_kg: 213.5, reps: 13, distance_meters: null, duration_seconds: null, custom_metric: null, rpe: 7 },
@@ -127,7 +127,7 @@ describe('buildWorkout', () => {
     expect(result.workout!.exercises[0].sets.map((s) => s.rpe)).toEqual([10, 9.5, 9, 8.5, 8, 7.5, 7, null, 6, null, null])
   })
 
-  it("keeps the RIR in the notes when an exercise has a set Hevy's RPE scale can't hold", () => {
+  it('keeps every RIR in the notes, also for sets whose RIR becomes no RPE', () => {
     const squat = template('CC35A01F', 'Squat (Machine)')
     const result = buildWorkout(
       workout([
@@ -140,10 +140,10 @@ describe('buildWorkout', () => {
 
     expect(result.workout!.exercises.map((e) => [e.notes, e.sets.map((s) => s.rpe)])).toEqual([
       ['MacroFactor: Reverse V-Squat\nRIR: 6, 4.5, 4', [null, null, null, 6]],
-      ['MacroFactor: 45° Leg Press', [null, 7, 8]],
+      ['MacroFactor: 45° Leg Press\nRIR: 3, 2', [null, 7, 8]],
     ])
     expect(result.issues).toEqual([
-      { severity: 'warning', message: "2 sets have an RIR that Hevy's RPE scale (6 to 10) can't hold, so the RIR goes in the exercise notes instead." },
+      { severity: 'warning', message: "2 sets have an RIR that Hevy's RPE scale (6 to 10) can't hold, so those sets have no RPE. Their RIR is still in the exercise notes." },
     ])
   })
 
