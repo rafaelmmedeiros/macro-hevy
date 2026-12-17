@@ -56,7 +56,8 @@ After you delete it, press "Reload from Hevy" and it shows up as new again.
 - **Weights** include the machine or sled base weight that MacroFactor logs separately. Dumbbell
   weights go in as exported.
 - **RPE** is 10 − RIR when Hevy accepts the result (6 to 10, in half steps). Otherwise it's left
-  empty.
+  empty, and the exercise's notes get a line with the RIR of its sets, like `RIR: 6, 5`, so a
+  deload's high RIR isn't lost.
 - **Warm-up sets** stay warm-up sets.
 - **Times.** The export only has dates, so you choose the start time. Each workout ends after its
   MacroFactor duration.

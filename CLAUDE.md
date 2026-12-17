@@ -145,7 +145,10 @@ code, and that content has to reproduce the encoding quirks above.
 - **Partial reps:** MacroFactor logs a partial rep as a fraction of a rep (`11.33`). Hevy only
   takes whole reps, so the fraction is dropped (`11`), with no warning.
 - **RIR → RPE:** `rpe = 10 − RIR`. Hevy only accepts `6, 7, 7.5, 8, 8.5, 9, 9.5, 10`. Any
-  other result, including RIR ≥ 5, becomes `null`. Don't round to the nearest allowed value.
+  other result, including RIR ≥ 5 (common in a deload), becomes `null`. Don't round to the
+  nearest allowed value. When any set of an exercise loses its RIR this way, the exercise notes get
+  a second line with the RIR of every set that has one, in order (`RIR: 6, 5`), and the preview
+  shows a warning with the number of such sets.
 - **Set types:** `Standard Set` → `normal`, `Warm-Up Set` → `warmup`. An unknown type becomes
   `normal` and shows a warning in the preview. Don't infer `failure` from RIR 0.
 - **Distance and time:** `Duration` → `duration_seconds`. `Distance short (m)` or

@@ -99,12 +99,19 @@ export function buildWorkout(
     exercises.push({
       exercise_template_id: template.id,
       superset_id: null,
-      notes: `MacroFactor: ${exercise.name}`,
+      notes: exerciseNotes(exercise),
       sets: exercise.sets.map((set) => buildSet(set, fields ?? ALL_FIELDS)),
     })
   }
 
   issues.push(...setIssues(workout))
+  const lostRpe = workout.exercises.flatMap((e) => e.sets).filter((set) => set.rir !== null && rpeFromRir(set.rir) === null).length
+  if (lostRpe > 0) {
+    issues.push({
+      severity: 'warning',
+      message: `${lostRpe === 1 ? '1 set has an RIR' : `${lostRpe} sets have an RIR`} that Hevy's RPE scale (6 to 10) can't hold, so the RIR goes in the exercise notes instead.`,
+    })
+  }
   if (issues.some((issue) => issue.severity === 'error')) return { workout: null, issues }
 
   const { title, program } = splitWorkoutName(workout.name)
@@ -134,6 +141,17 @@ function buildSet(set: WorkoutSet, fields: readonly SetField[]): NewWorkoutSet {
     custom_metric: null,
     rpe: rpeFromRir(set.rir),
   }
+}
+
+/**
+ * The MacroFactor name, and the RIR of every set that has one when any of them can't become an
+ * RPE, so a deload's RIR 5 or 6 isn't lost: `MacroFactor: Reverse V-Squat` / `RIR: 6, 5`.
+ */
+function exerciseNotes(exercise: WorkoutExercise): string {
+  const notes = `MacroFactor: ${exercise.name}`
+  const rirs = exercise.sets.flatMap((set) => (set.rir === null ? [] : [set.rir]))
+  if (rirs.every((rir) => rpeFromRir(rir) !== null)) return notes
+  return `${notes}\nRIR: ${rirs.join(', ')}`
 }
 
 /** Fields that have values in MacroFactor but that the target template doesn't record. */

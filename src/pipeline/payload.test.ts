@@ -127,6 +127,26 @@ describe('buildWorkout', () => {
     expect(result.workout!.exercises[0].sets.map((s) => s.rpe)).toEqual([10, 9.5, 9, 8.5, 8, 7.5, 7, null, 6, null, null])
   })
 
+  it("keeps the RIR in the notes when an exercise has a set Hevy's RPE scale can't hold", () => {
+    const squat = template('CC35A01F', 'Squat (Machine)')
+    const result = buildWorkout(
+      workout([
+        { name: 'Reverse V-Squat', sets: [set({ setType: 'Warm-Up Set', reps: 10 }), set({ reps: 5, rir: 6 }), set({ reps: 5, rir: 4.5 }), set({ reps: 5, rir: 4 })] },
+        { name: '45° Leg Press', sets: [set({ setType: 'Warm-Up Set', reps: 10 }), set({ reps: 10, rir: 3 }), set({ reps: 10, rir: 2 })] },
+      ]),
+      resolved({ 'Reverse V-Squat': squat, '45° Leg Press': LEG_PRESS }),
+      OPTIONS,
+    )
+
+    expect(result.workout!.exercises.map((e) => [e.notes, e.sets.map((s) => s.rpe)])).toEqual([
+      ['MacroFactor: Reverse V-Squat\nRIR: 6, 4.5, 4', [null, null, null, 6]],
+      ['MacroFactor: 45° Leg Press', [null, 7, 8]],
+    ])
+    expect(result.issues).toEqual([
+      { severity: 'warning', message: "2 sets have an RIR that Hevy's RPE scale (6 to 10) can't hold, so the RIR goes in the exercise notes instead." },
+    ])
+  })
+
   it('clears floating-point noise from summed weights', () => {
     const result = buildWorkout(
       workout([{ name: '45° Leg Press', sets: [set({ weightKg: 0.2, baseWeightKg: 0.1, reps: 10 })] }]),
