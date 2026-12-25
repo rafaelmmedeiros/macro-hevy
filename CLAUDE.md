@@ -28,10 +28,9 @@ Not built yet, roughly in order of usefulness:
 - Creating a custom exercise from the matching step (`POST /v1/exercise_templates`, see
   Exercise matching).
 - The planned ways for the mapping to grow (see "How the mapping grows").
-- Offered to the maintainer but not decided: `customTitle` entries pointing at two more of
-  their custom exercises, "Overhead Triceps Extension (Machine)" for
-  `Pin-Loaded Machine Overhead Triceps Extension` and "Bent Over Row Machine (Plate)" for
-  `Neutral Grip Plate-Loaded Machine Row` (they weren't sure the second is the same machine).
+- Offered to the maintainer but not decided: a `customTitle` pointing `Neutral Grip Plate-Loaded
+  Machine Row` at their custom exercise "Bent Over Row Machine (Plate)" (they weren't sure it's
+  the same machine).
 - No linter, no formatter, and no component tests. The Svelte screens were checked by hand by
   the maintainer.
 
