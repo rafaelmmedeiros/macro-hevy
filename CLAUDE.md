@@ -196,10 +196,17 @@ wizard would ask about is held back and reported instead: a workout with an unre
 a conflict. A file with any unreadable row is refused whole, because a partly read workout would get
 a marker and never be completed. `--write` has to be explicit.
 
-In a Claude cloud session the key is a network secret: the proxy sets the `api-key` header on
-requests to `api.hevyapp.com`, and the session never sees it. Pass the placeholder
-`HEVY_API_KEY=00000000-0000-0000-0000-000000000000` and `NODE_USE_ENV_PROXY=1`, which Node's `fetch`
-needs to go through the proxy.
+In the maintainer's Claude cloud environment the key is the `KEY` environment variable. Never print
+it. It could also be a network secret, where the proxy sets the `api-key` header and the session
+never sees the key; then a placeholder UUID goes in `HEVY_API_KEY`. This works with either:
+
+```sh
+NODE_USE_ENV_PROXY=1 HEVY_API_KEY="${KEY:-00000000-0000-0000-0000-000000000000}" npm run -s import -- <csv> --time-zone America/Sao_Paulo
+```
+
+`NODE_USE_ENV_PROXY=1` is what makes Node's `fetch` go through the proxy. Checked on 2026-12-25 with
+the real account: three workouts deleted in Hevy were imported again, matched the CSV set by set,
+and a second run found nothing new.
 
 ## Deduplication without a database
 
