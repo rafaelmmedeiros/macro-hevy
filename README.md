@@ -104,6 +104,21 @@ Every stage is pure and tested offline. All network access goes through
 [`src/hevy/client.ts`](src/hevy/client.ts). [`CLAUDE.md`](CLAUDE.md) has the detailed rules and the
 reasoning behind them.
 
+## Command line
+
+The same import runs without a browser, which suits a scheduled job. It needs the repository and
+`npm install`:
+
+```sh
+HEVY_API_KEY=... npm run import -- export.csv --time-zone America/Sao_Paulo          # only shows
+HEVY_API_KEY=... npm run import -- export.csv --time-zone America/Sao_Paulo --write  # imports
+```
+
+`--time` sets the start time (12:00 by default) and `--private` makes the workouts private. It
+prints a JSON report. Workouts already in Hevy are left alone. A workout with an unmatched exercise,
+or one that looks like a duplicate, is held back for you to import on the site, and the exit code
+is 2. A file with a row that can't be read is refused whole.
+
 ## Contributing
 
 Pull requests are welcome, whether they add mapping entries, fix bugs, or improve the app. Run

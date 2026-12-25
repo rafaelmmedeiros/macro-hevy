@@ -44,6 +44,9 @@ Not built yet, roughly in order of usefulness:
 - `npm test`: runs every test once with Vitest. `npm run test:watch` keeps them running. One
   file: `npx vitest run src/pipeline/parse.test.ts`. One test: add `-t "<test name>"`.
 - `npm run check`: type-checks Svelte and TypeScript (`svelte-check`, then `tsc` for the config).
+- `npm run import -- <csv> --time-zone <IANA name> [--time HH:mm] [--private] [--write]`: imports
+  without a browser, with the key in `HEVY_API_KEY`. Without `--write` it only reports. See
+  Unattended import.
 - `npm run build`: production build in `dist/`, with the base path `/macro-hevy/` for GitHub Pages.
 - **Deploy:** every push to `main` runs `.github/workflows/deploy.yml`, which tests, type-checks,
   builds and publishes to `https://rafaelmmedeiros.github.io/macro-hevy/`. A failing test blocks
@@ -86,7 +89,8 @@ restores it without touching the locked file.
   pieces are in `src/components/`. Components only call pipeline functions and the Hevy modules.
 - **There is no undo.** The API has no `DELETE` for workouts, so a bad import can only be fixed
   by hand in the Hevy app. `PUT /v1/workouts/{workoutId}` can overwrite a workout, but nothing
-  can remove one. Every write must come after a preview the user has confirmed.
+  can remove one. In the app, every write must come after a preview the user has confirmed. The
+  one exception is the unattended import below.
 
 ## MacroFactor export format
 
@@ -183,6 +187,20 @@ A step-by-step wizard. The app shows four steps, because review and import share
 
 Step 2 has to come before steps 3 and 4: matching needs the account's custom templates, and
 the review step needs the workouts already in Hevy.
+
+## Unattended import
+
+The maintainer asked on 2026-12-25 for a daily job that imports new exports from their Google Drive
+with nobody watching. `src/cli/run.ts` runs the same stages as the wizard, and `scripts/import.mjs`
+loads it through Vite, so there is no second build. Since nobody confirms a preview, whatever the
+wizard would ask about is held back and reported instead: a workout with an unresolved exercise, and
+a conflict. A file with any unreadable row is refused whole, because a partly read workout would get
+a marker and never be completed. `--write` has to be explicit.
+
+In a Claude cloud session the key is a network secret: the proxy sets the `api-key` header on
+requests to `api.hevyapp.com`, and the session never sees it. Pass the placeholder
+`HEVY_API_KEY=00000000-0000-0000-0000-000000000000` and `NODE_USE_ENV_PROXY=1`, which Node's `fetch`
+needs to go through the proxy.
 
 ## Deduplication without a database
 
