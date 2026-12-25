@@ -118,7 +118,8 @@
   },
   "Pin-Loaded Machine Overhead Triceps Extension": {
     "id": "3092FADD",
-    "title": "Triceps Extension (Machine)"
+    "title": "Triceps Extension (Machine)",
+    "customTitle": "Overhead Triceps Extension (Machine)"
   },
   "Pin-Loaded Machine Preacher Curl": {
     "id": "1E9A6B8E",
